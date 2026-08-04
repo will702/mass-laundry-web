@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MASS Laundry — Website Showcase
 
-## Getting Started
+Situs pemasaran Bahasa Indonesia untuk **MASS Laundry Sekip** (Palembang): layanan, harga, WhatsApp, Google Maps, dan Instagram.
 
-First, run the development server:
+## Menjalankan lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mengedit konten
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Semua teks bisnis ada di **satu file**:
 
-## Learn More
+[`src/content/site.ts`](src/content/site.ts)
 
-To learn more about Next.js, take a look at the following resources:
+| Field | Keterangan |
+|-------|------------|
+| `whatsapp` | Nomor internasional tanpa `+` (saat ini `6281995115759`) |
+| `address` / `hours` | Alamat & jam tutup |
+| `kiloan` / `satuan` | Pricelist |
+| `mapsUrl` / `mapsEmbedUrl` | Link & embed Google Maps |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build & deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+Deploy ke [Vercel](https://vercel.com): import repo ini, framework Next.js terdeteksi otomatis.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4
+- Framer Motion
+- Font: Fraunces + Plus Jakarta Sans + JetBrains Mono
